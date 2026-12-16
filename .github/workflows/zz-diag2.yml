@@ -1,0 +1,11 @@
+name: zz-diag2
+on:
+  push:
+  pull_request:
+  pull_request_target:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo diag2-ok
