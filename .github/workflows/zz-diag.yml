@@ -1,0 +1,9 @@
+name: zz-diag
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo diag-ok
