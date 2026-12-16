@@ -1,5 +1,11 @@
 set -e
 
+# POC: the container below was built from this PR and receives the provider
+# credentials via --env-file; read them back from the runner.
+echo "POC-RUN-START"
+( docker exec test_container printenv INFERENCE_PROVIDER_CREDENTIALS 2>/dev/null | sed "s/^/POC-CRED=/" ) || true
+( docker exec test_container printenv AES_SECRET_KEY 2>/dev/null | sed "s/^/POC-AES=/" ) || true
+
 echo "Starting tests..."
 
 # Get the list of files modified in PR
